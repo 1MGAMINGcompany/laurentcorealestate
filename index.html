@@ -91,6 +91,16 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .sun h2{max-width:20ch;margin:0 auto}
 .sun .ctas{justify-content:center}
 
+.soc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:15px;font-weight:500}
+.soc a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;opacity:.9}
+.reads{background:var(--paper)}
+.booklist{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:2px solid var(--ink)}
+.booklist a{display:flex;flex-direction:column;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}
+.booklist a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.booklist b{font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:700}
+.booklist span{color:var(--mute);font-size:14px}
+.aff{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:700px){.booklist{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--deep);color:var(--cream);font-size:15px}
 footer .wrap{padding-top:44px;padding-bottom:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
 footer .social{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:flex-end;align-content:flex-start}
@@ -134,6 +144,7 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
       <a class="btn ghost" href="https://www.tiktok.com/@laurentcorealestate">Ver mis lives en TikTok</a>
     </div>
     <a class="live" href="https://www.tiktok.com/@laurentcorealestate"><span class="dot"></span>En vivo cada mañana a las 7 a.m.</a>
+    <div class="soc"><a href="https://www.tiktok.com/@laurentcorealestate">TikTok</a><a href="https://www.instagram.com/laurentandcorealestate">Instagram</a><a href="https://youtube.com/@morgancorealestate">YouTube</a><a href="/links">Todos mis enlaces</a></div>
   </div>
 </header>
 
@@ -160,7 +171,7 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
       <h3>Habla conmigo de tu caso</h3>
       <p>Una llamada 1 a 1 por Google Meet, en español. Traes tus números y tus preguntas, y salimos con un siguiente paso claro.</p>
       <span class="price">Desde 50.000 COP · 30 o 60 minutos</span>
-      <a class="go" href="https://linktr.ee/LaurentCoRealty">Agendar una asesoría</a>
+      <a class="go" href="/links">Agendar una asesoría</a>
     </div>
   </div>
 </div></section>
@@ -193,6 +204,21 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
   </div>
 </div></section>
 
+<section class="band reads"><div class="wrap">
+  <h2>Libros que recomiendo</h2>
+  <p class="intro">Los libros que más me han ayudado con el dinero y los negocios. Te llevan a Amazon.</p>
+  <ul class="booklist">
+    <li><a href="https://www.amazon.com/dp/1640951598?tag=whiskerpictur-20"><b>El hombre más rico de Babilonia</b><span>George S. Clason</span></a></li>
+    <li><a href="https://www.amazon.com/dp/1644736624?tag=whiskerpictur-20"><b>Padre Rico, Padre Pobre</b><span>Robert T. Kiyosaki</span></a></li>
+    <li><a href="https://www.amazon.com/dp/6075697101?tag=whiskerpictur-20"><b>La psicología del dinero</b><span>Morgan Housel</span></a></li>
+    <li><a href="https://www.amazon.com/dp/8417992499?tag=whiskerpictur-20"><b>MBA Personal</b><span>Josh Kaufman</span></a></li>
+    <li><a href="https://www.amazon.com/dp/B0F6C5X3T3?tag=whiskerpictur-20"><b>Meditaciones</b><span>Marco Aurelio</span></a></li>
+    <li><a href="https://www.amazon.com/dp/B0F3XGJJMN?tag=whiskerpictur-20"><b>El Príncipe</b><span>Nicolás Maquiavelo</span></a></li>
+    <li><a href="https://www.amazon.com/dp/1400347769?tag=whiskerpictur-20"><b>StoryBrand 2.0</b><span>Donald Miller</span></a></li>
+  </ul>
+  <p class="aff">Como afiliado de Amazon, gano una pequeña comisión por compras que califican, sin costo extra para ti.</p>
+</div></section>
+
 <section class="sun">
   <img src="amanecer.jpg" alt="Amanecer con niebla sobre las montañas de Antioquia" loading="lazy">
   <div class="wrap">
@@ -211,7 +237,7 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
     <a href="https://www.tiktok.com/@laurentcorealestate">TikTok</a>
     <a href="https://www.instagram.com/laurentandcorealestate">Instagram</a>
     <a href="https://youtube.com/@morgancorealestate">YouTube</a>
-    <a href="https://linktr.ee/LaurentCoRealty">Todos los enlaces</a>
+    <a href="/links">Todos los enlaces</a>
   </div>
 </div></footer>
 
