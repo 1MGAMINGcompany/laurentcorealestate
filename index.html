@@ -128,6 +128,7 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
 .qback{margin-top:16px;background:none;border:0;color:var(--brown);font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0}
 .qres p{color:var(--mute);margin:10px 0 0;max-width:56ch}
 .qres .ctas .btn{border-color:var(--forest);color:var(--forest)}
+.lead{margin-top:18px}.lead label{font-weight:600;font-size:15px}.lrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.lrow input{flex:1 1 220px;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:16px Inter,sans-serif}.lrow input:focus{outline:3px solid var(--gold);border-color:var(--forest)}.lrow .btn{cursor:pointer}.lmsg{color:var(--mute);font-size:15px;min-height:1.4em;margin-top:8px}.lmsg.ok{color:var(--forest);font-weight:600;font-size:17px}
 .qres .ctas .btn.gold{color:var(--deep);border-color:var(--gold)}
 </style>
 <link rel="canonical" href="https://laurentcorealestate.com/">
@@ -263,6 +264,7 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
 <script>
 {
 const CAL="https://cal.com/morgan-laurent-hem0qw/llamada-para-compradores";
+const FORM="https://formsubmit.co/ajax/asesoria.morganlaurent@gmail.com";
 const Q=[
  {k:"cuando",t:"¿Cuándo quieres comprar?",o:[["ya","Ya, lo antes posible"],["6m","En los próximos 6 meses"],["1a","En 6 meses a 1 año"],["mirar","Solo estoy mirando"]]},
  {k:"presupuesto",t:"¿Cuánto quieres invertir?",o:[["0","Menos de 100 millones"],["100","100 a 250 millones"],["250","250 a 550 millones"],["550","550 a 750 millones"],["750","750 a 1.000 millones"],["1000","1.000 a 1.500 millones"],["1500","Más de 1.500 millones"]]},
@@ -281,16 +283,27 @@ function show(){
     return;
   }
   const pronto=a.cuando==="ya"||a.cuando==="6m";
-  const ok=pronto&&(a.presupuesto!=="0"||a.pago==="credito");
+  const ok=pronto&&a.presupuesto!=="0";
   const resumen="Cuándo: "+label(0,a.cuando)+" | Presupuesto: "+label(1,a.presupuesto)+" COP | Pago: "+label(2,a.pago);
   if(ok){
     box.innerHTML='<div class="qres"><h3>¡Perfecto, hablemos!</h3><p>Agenda una llamada gratis de 20 minutos en los próximos días. Elige Google Meet o déjame tu número de WhatsApp y yo te llamo.</p>'+
       '<div class="ctas"><a class="btn gold" href="'+CAL+'?notes='+encodeURIComponent(resumen)+'">Agendar mi llamada</a><a class="btn" href="/propiedades">Ver propiedades</a></div>'+
       '<button class="qback">Volver a empezar</button></div>';
   }else{
-    box.innerHTML='<div class="qres"><h3>Empieza por aquí</h3><p>Las llamadas gratis son para quienes compran en los próximos 6 meses. Mientras tanto, mira mis propiedades, ordena tus números con la calculadora y sígueme en mis lives. Si quieres hablar de tu caso ya, puedes reservar una asesoría.</p>'+
-      '<div class="ctas"><a class="btn gold" href="/propiedades">Ver propiedades</a><a class="btn" href="https://asesoria-morganlaurent.systeme.io/calculadora">Calculadora gratis</a><a class="btn" href="/links#asesorias">Asesoría 1 a 1</a></div>'+
+    box.innerHTML='<div class="qres"><h3>Déjame tu correo</h3><p>Por ahora las llamadas son solo para quienes compran en los próximos 6 meses con más de 100 millones. Déjame tu correo y te escribo cuando tenga algo para ti.</p>'+
+      '<form class="lead" id="lead"><label for="lemail">Tu correo</label><div class="lrow"><input id="lemail" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com"><button class="btn gold" type="submit">Enviar</button></div><p class="lmsg" id="lmsg" role="status"></p></form>'+
+      '<div class="ctas"><a class="btn" href="/propiedades">Ver propiedades</a><a class="btn" href="https://asesoria-morganlaurent.systeme.io/calculadora">Calculadora gratis</a></div>'+
       '<button class="qback">Volver a empezar</button></div>';
+    const f=document.getElementById("lead"),msg=document.getElementById("lmsg");
+    f.onsubmit=async e=>{
+      e.preventDefault();const btn=f.querySelector("button");btn.disabled=true;msg.textContent="Enviando…";
+      try{
+        const r=await fetch(FORM,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+          body:JSON.stringify({email:document.getElementById("lemail").value,_subject:"Nuevo contacto de la página (no califica para llamada)",respuestas:resumen,_template:"table",_captcha:"false"})});
+        if(!r.ok) throw 0;
+        f.innerHTML='<p class="lmsg ok">¡Gracias! Te escribo pronto.</p>';
+      }catch(err){btn.disabled=false;msg.textContent="No se pudo enviar. Intenta de nuevo o escríbeme por Instagram.";}
+    };
   }
   box.querySelector(".qback").onclick=()=>{i=0;show()};
 }
