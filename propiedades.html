@@ -71,6 +71,10 @@ footer a{color:var(--ink)}
 .trust2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 22px;margin:26px 0 22px}
 .trust2 p{margin:0;background:var(--cream);border-radius:14px;padding:16px 18px;font-size:16px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.units summary{cursor:pointer;font-weight:600;color:var(--navy);min-height:44px;display:flex;align-items:center}
+.units table{width:100%;border-collapse:collapse;font-size:14px}
+.units th,.units td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.units td:nth-child(2),.units td:nth-child(3),.units th:nth-child(2),.units th:nth-child(3){text-align:right;white-space:nowrap}
 .planline{background:var(--cream);border-left:3px solid var(--gold);padding:8px 12px;border-radius:6px;font-size:15px;font-weight:500}
 </style>
 </head>
@@ -95,10 +99,10 @@ footer a{color:var(--ink)}
     <p class="plead">No necesitas tener todo el dinero hoy. Estos proyectos se pagan por meses.</p>
     <div class="pgrid">
       <article class="plan">
-        <span class="zone">Guatapé · Barlovento Living</span>
+        <span class="zone">Guatapé · San Telmo (Barlovento Living)</span>
         <h3>Desde 5 millones al mes</h3>
         <ol><li><b>24 meses</b> pagando 5 millones al mes durante la construcción (120 millones en total).</li><li><b>Después</b>, el banco te presta el resto con un crédito hipotecario, hasta 5 años.</li></ol>
-        <p class="pnote">Preventa de 330 a 700 millones COP. Los 5 millones al mes son para las unidades más pequeñas; las más grandes pagan más.</p>
+        <p class="pnote">Apartamentos de 327 a 584 millones COP. Los 5 millones al mes son para las unidades más pequeñas; las más grandes pagan más.</p>
       </article>
       <article class="plan">
         <span class="zone">Monteluz · Reserva Campestre</span>
@@ -144,8 +148,9 @@ const PROPS = [
   {zone:"Medellín", title:"Penthouse en Laureles", price:980000000,
    facts:["4 niveles, 2 terrazas privadas con vista a la montaña","1 habitación + estudio, 2 baños","Amoblado, A/C nuevo, listo para vivir o rentar"],
    reel:"DgSVVxhx65c"},
-  {zone:"Guatapé", title:"Barlovento Living: apartamentos frente al agua (preventa)", price:330000000, priceMax:700000000, plan:"Desde 5 millones al mes por 24 meses (unidades más pequeñas); después, crédito con el banco",
-   facts:["Apartamentos de 1 y 2 habitaciones, con balcón y zona de ropas","Cerca del malecón y el parque principal de Guatapé","Ascensor, coworking, terraza con BBQ y zona húmeda","Parqueadero aparte: 55 millones"],
+  {zone:"Guatapé", title:"San Telmo (Barlovento Living): apartamentos frente al agua", price:326720000, priceMax:583730000, plan:"Desde 5 millones al mes por 24 meses (unidades más pequeñas); después, crédito con el banco",
+   facts:["Apartamentos de 49,8 a 84,5 m², de 1 y 2 habitaciones","Locales comerciales de 36,5 m²: 259 millones","Cerca del malecón y el parque principal de Guatapé","Ascensor, coworking, terraza con BBQ y zona húmeda","Parqueadero aparte: 55 millones","Precios en obra gris"],
+   units:[["Apto 9906",49.8,326720000],["Apto 9905",49.9,327430000],["Apto 0105",49.9,331630000],["Apto 9907",50.8,333480000],["Apto 0205",49.9,335830000],["Apto 0305",49.9,340030000],["Apto 0207",50.8,342040000],["Apto 9806",60.2,361010000],["Apto 9801",84.5,561140000],["Apto 9901",84.5,568670000],["Apto 0201",84.5,583730000],["Local 9901",36.5,259320000],["Local 9902",36.5,259320000]],
    reel:"DgLPBjqRkf3"},
   {zone:"Guatapé", title:"Dos lotes con vista a la represa", price:600000000, note:"cada lote, negociable",
    facts:["Cada lote de unos 3.400 m²","Acceso legal al agua por servidumbre","Para casa, cabañas, glamping o inversión"],
@@ -155,6 +160,8 @@ const PROPS = [
    reel:"Df9gHpyx8qn"},
   {zone:"Antioquia", title:"Monteluz – Reserva Campestre", price:175740000, priceMax:534725100, soon:true, plan:"10% de entrada, 20% en 6 meses y el resto financiado por la constructora a 5, 7 o 10 años",
    facts:["Lotes campestres de 1.400 a 4.100 m²","Etapa 1: 25 lotes disponibles; Etapa 2 ya en venta","Precio por m² según categoría: Nature, Premium o Signature (120.000 a 150.000 COP)","Precios del 3 de noviembre de 2026; pueden cambiar"]},
+  {zone:"El Peñol", title:"Las Cascadas: finca con cascada propia", price:1800000000, soon:true,
+   facts:["Tu propia cascada, en El Peñol","Papeles al día: escritura, planos topográficos y concepto jurídico","Apta para parque ecológico y ecoturismo de bajo impacto (según concepto jurídico)","Parte del terreno permite vivienda de baja densidad","Pregunta por los detalles de uso del suelo antes de comprar"]},
   {zone:"Medellín", title:"Casa de 14 habitaciones y 17 baños", price:4500000000,
    facts:["Para familia grande, hotel boutique o Airbnb de 30+ personas"],
    reel:"DgVgo0yRl4r"}
@@ -199,7 +206,7 @@ function render(){
       : '<div class="vid soon"><span>Video muy pronto</span></div>';
     c.innerHTML=media+
       '<div class="body"><span class="zone">'+p.zone+'</span><h3>'+p.title+'</h3>'+price+
-      (p.plan?'<p class="planline">💳 '+p.plan+'</p>':'')+'<ul>'+p.facts.map(f=>'<li>'+f+'</li>').join("")+'</ul>'+
+      (p.plan?'<p class="planline">💳 '+p.plan+'</p>':'')+(p.units?'<details class="units"><summary>Ver unidades disponibles ('+p.units.length+')</summary><table><thead><tr><th>Unidad</th><th>Área</th><th>Precio</th></tr></thead><tbody>'+p.units.map(u=>'<tr><td>'+u[0]+'</td><td>'+u[1].toLocaleString("es-CO")+' m²</td><td>'+fmt(u[2])+'</td></tr>').join('')+'</tbody></table></details>':'')+'<ul>'+p.facts.map(f=>'<li>'+f+'</li>').join("")+'</ul>'+
       '<div class="acts"><a class="btn gold" href="/#comprar">Agendar una llamada</a>'+
       (p.reel?'<a class="btn" href="https://www.instagram.com/reel/'+p.reel+'/">Ver en Instagram</a>':'')+'</div></div>';
     g.append(c);
