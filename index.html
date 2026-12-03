@@ -117,6 +117,11 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
 }
 @media(max-width:600px){.navlinks{display:none}.hero img{object-position:62% 20%}}
 
+.path.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.step.feat{background:var(--paper);border-radius:0 0 16px 16px;padding-right:28px}
+.aside{margin-top:22px;color:var(--mute);font-size:16px}
+.aside a{color:var(--forest);font-weight:600}
+@media(max-width:860px){.step.feat{padding:24px 18px;border-radius:12px}}
 /* buyer quiz */
 .quiz{background:var(--paper)}
 .qbox{max-width:760px;margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px)}
@@ -144,7 +149,7 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
 
 <nav><div class="wrap">
   <a class="logo" href="#">Laurent &amp; Co</a>
-  <div class="navlinks"><a href="#comprar">Quiero comprar</a><a href="#empieza">Empieza aquí</a><a href="/propiedades">Propiedades</a><a href="#morgan">Sobre Morgan</a></div>
+  <div class="navlinks"><a href="/club">Club</a><a href="/propiedades">Propiedades</a><a href="#morgan">Sobre Morgan</a></div>
 </div></nav>
 
 <header class="hero">
@@ -152,26 +157,20 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
   <div class="wrap">
     <h1>Ordena tu dinero. <span>Invierte en propiedades.</span></h1>
     <div class="rule"></div>
-    <p>Un plan sencillo, con los pies en la tierra, para ahorrar, salir de deudas y empezar en finca raíz en Colombia.</p>
+    <p>Te ayudo con dos cosas: a ordenar tu dinero para que empieces a ahorrar, y a comprar bien una propiedad en Colombia. ¿Qué necesitas hoy?</p>
     <div class="ctas">
-      <a class="btn gold" href="https://asesoria-morganlaurent.systeme.io/calculadora">Usa la calculadora gratis</a>
-      <a class="btn ghost" href="https://www.tiktok.com/@laurentcorealestate">Ver mis lives en TikTok</a>
+      <a class="btn gold" href="#dinero">Quiero ordenar mi dinero</a>
+      <a class="btn ghost" href="#comprar">Quiero comprar una propiedad</a>
     </div>
     <a class="live" href="https://www.tiktok.com/@laurentcorealestate"><span class="dot"></span>En vivo cada mañana a las 7 a.m.</a>
     <div class="soc"><a href="https://www.tiktok.com/@laurentcorealestate">TikTok</a><a href="https://www.instagram.com/laurentandcorealestate">Instagram</a><a href="https://youtube.com/@morgancorealestate">YouTube</a><a href="/links">Todos mis enlaces</a></div>
   </div>
 </header>
 
-<section class="band quiz" id="comprar"><div class="wrap">
-  <h2>¿Quieres comprar una propiedad?</h2>
-  <p class="intro">Responde 3 preguntas. Si estás listo, agendas una llamada gratis conmigo por Google Meet o WhatsApp.</p>
-  <div class="qbox" id="qbox" aria-live="polite"></div>
-</div></section>
-
-<section class="band" id="empieza"><div class="wrap">
-  <h2>Empieza aquí</h2>
-  <p class="intro">Tres pasos, en este orden. Primero sabes dónde estás, después tienes un plan, y cuando estés listo hablamos de tu caso.</p>
-  <div class="path">
+<section class="band" id="dinero"><div class="wrap">
+  <h2>Ordena tu dinero</h2>
+  <p class="intro">Dos pasos, en este orden. Primero ves dónde estás. Después aprendes a ahorrar cada mes, conmigo.</p>
+  <div class="path two">
     <div class="step">
       <span class="num">1</span>
       <h3>Mira cuánto te queda cada mes</h3>
@@ -179,22 +178,24 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
       <span class="price">Gratis</span>
       <a class="go" href="https://asesoria-morganlaurent.systeme.io/calculadora">Abrir la calculadora</a>
     </div>
-    <div class="step">
+    <div class="step feat">
       <span class="num">2</span>
-      <h3>Sigue el plan completo</h3>
-      <p>Mi libro <em>Ordena tu dinero. Empieza a invertir.</em> Deudas, ahorro, CDT, y cómo empezar en finca raíz sin mucho capital.</p>
-      <span class="price">36.000 COP</span>
-      <a class="go" href="https://go.hotmart.com/J108622803L">Comprar el libro</a>
-    </div>
-    <div class="step">
-      <span class="num">3</span>
-      <h3>Habla conmigo de tu caso</h3>
-      <p>Una llamada 1 a 1 por Google Meet, en español. Traes tus números y tus preguntas, y salimos con un siguiente paso claro.</p>
-      <span class="price">Desde 50.000 COP · 30 o 60 minutos</span>
-      <a class="go" href="/links#asesorias">Agendar una asesoría</a>
+      <h3>Únete al Club Ordena tu Dinero</h3>
+      <p>Lecciones en video para bajar tus gastos, ahorrar cada mes y entender los CDT. Contenido nuevo cada mes. Cancela cuando quieras.</p>
+      <span class="price">20.000 COP al mes</span>
+      <a class="go" href="/club">Ver el club</a>
     </div>
   </div>
+  <p class="aside">¿Prefieres leer primero? Mi libro <a href="https://go.hotmart.com/J108622803L"><em>Ordena tu dinero. Empieza a invertir.</em></a> cuesta 36.000 COP.</p>
 </div></section>
+
+<section class="band quiz" id="comprar"><div class="wrap">
+  <h2>¿Quieres comprar una propiedad?</h2>
+  <p class="intro">Responde 3 preguntas. Si estás listo para comprar, agendas una llamada gratis conmigo por Google Meet o WhatsApp. O mira <a href="/propiedades" style="color:var(--forest);font-weight:600">todas las propiedades</a>.</p>
+  <div class="qbox" id="qbox" aria-live="polite"></div>
+</div></section>
+
+
 
 <section class="props" id="propiedades">
   <figure><img src="medellin.jpg" alt="Atardecer sobre Medellín y sus montañas"></figure>
@@ -224,20 +225,7 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
   </div>
 </div></section>
 
-<section class="band reads"><div class="wrap">
-  <h2>Libros que recomiendo</h2>
-  <p class="intro">Los libros que más me han ayudado con el dinero y los negocios. Te llevan a Amazon.</p>
-  <ul class="booklist">
-    <li><a href="https://www.amazon.com/dp/1640951598?tag=whiskerpictur-20"><b>El hombre más rico de Babilonia</b><span>George S. Clason</span></a></li>
-    <li><a href="https://www.amazon.com/dp/1644736624?tag=whiskerpictur-20"><b>Padre Rico, Padre Pobre</b><span>Robert T. Kiyosaki</span></a></li>
-    <li><a href="https://www.amazon.com/dp/6075697101?tag=whiskerpictur-20"><b>La psicología del dinero</b><span>Morgan Housel</span></a></li>
-    <li><a href="https://www.amazon.com/dp/8417992499?tag=whiskerpictur-20"><b>MBA Personal</b><span>Josh Kaufman</span></a></li>
-    <li><a href="https://www.amazon.com/dp/B0F6C5X3T3?tag=whiskerpictur-20"><b>Meditaciones</b><span>Marco Aurelio</span></a></li>
-    <li><a href="https://www.amazon.com/dp/B0F3XGJJMN?tag=whiskerpictur-20"><b>El Príncipe</b><span>Nicolás Maquiavelo</span></a></li>
-    <li><a href="https://www.amazon.com/dp/1400347769?tag=whiskerpictur-20"><b>StoryBrand 2.0</b><span>Donald Miller</span></a></li>
-  </ul>
-  <p class="aff">Como afiliado de Amazon, gano una pequeña comisión por compras que califican, sin costo extra para ti.</p>
-</div></section>
+
 
 <section class="sun">
   <img src="amanecer.jpg" alt="Amanecer con niebla sobre las montañas de Antioquia" loading="lazy">
@@ -257,6 +245,9 @@ footer small{display:block;opacity:.65;margin-top:10px;font-size:13px;max-width:
     <a href="https://www.tiktok.com/@laurentcorealestate">TikTok</a>
     <a href="https://www.instagram.com/laurentandcorealestate">Instagram</a>
     <a href="https://youtube.com/@morgancorealestate">YouTube</a>
+    <a href="/club">Club</a>
+    <a href="/propiedades">Propiedades</a>
+    <a href="/links#asesorias">Asesoría 1 a 1</a>
     <a href="/links">Todos los enlaces</a>
   </div>
 </div></footer>

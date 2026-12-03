@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Ordena tu Dinero · Laurent &amp; Co</title>
+<meta name="description" content="Aprende a bajar tus gastos, ahorrar cada mes y entender los CDT con Morgan Laurent. 20.000 COP al mes. Cancela cuando quieras.">
+<link rel="canonical" href="https://laurentcorealestate.com/club">
+<meta property="og:title" content="Club Ordena tu Dinero · Laurent & Co">
+<meta property="og:description" content="Aprende a ahorrar cada mes. 20.000 COP al mes. Cancela cuando quieras.">
+<meta property="og:image" content="https://laurentcorealestate.com/morgan-oficina.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and honest, like Morgan on his morning live: no promises of getting rich.
+   IDEA: a membership card from the book: forest green, gold, one clear price.
+   PICTURE: Morgan at his desk in the trees, then the offer card.
+   COLOUR and TYPE: forest #12261b, gold #e2b85f, cream #f4efe6. Playfair Display + Inter (same as the main site).
+   LAYOUT: hero with price; what you get; founders form; FAQ; footer. One action: join the list. */
+:root{--forest:#12261b;--deep:#0e1d15;--gold:#e2b85f;--cream:#f4efe6;--paper:#ebe4d6;--brown:#8a5a1c;--ink:#14251b;--mute:#5e6a5f;--line:#d9d0bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:absolute;inset:0 0 auto;z-index:3;color:var(--cream)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;font-weight:500}
+nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.logo{font-family:"Playfair Display",Georgia,serif;font-size:20px}
+.hero{position:relative;background:var(--deep);color:var(--cream);min-height:min(88svh,780px);display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 10%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,29,21,.6),rgba(14,29,21,.2) 35%,rgba(14,29,21,.7) 62%,#0e1d15 94%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:clamp(40px,7vw,80px)}
+.kicker{color:var(--gold);font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(42px,6.6vw,80px);max-width:14ch;margin-top:8px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin-top:18px;opacity:.92}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-top:24px}
+.price b{font-family:"Playfair Display",Georgia,serif;font-size:clamp(34px,4vw,48px);color:var(--gold)}
+.price span{opacity:.88}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--gold);background:var(--gold);color:var(--deep);cursor:pointer;margin-top:24px}
+.btn:hover{background:#ecc977}
+.band{padding:clamp(56px,8vw,96px) 0}
+h2{font-size:clamp(30px,4vw,44px)}
+.intro{color:var(--mute);margin-top:12px;max-width:58ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:34px;border-top:2px solid var(--ink)}
+.item{padding:22px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:22px}
+.item p{color:var(--mute);margin-top:6px;font-size:16px}
+.not{margin-top:28px;background:var(--paper);border-radius:14px;padding:18px 20px;font-size:16px;color:var(--mute)}
+.join{background:var(--forest);color:var(--cream)}
+.join .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.join .intro{color:#cfd8cc}
+.found{margin-top:22px;border-left:3px solid var(--gold);padding-left:16px}
+.found b{color:var(--gold)}
+form{background:var(--cream);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input{min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:16px Inter,sans-serif;background:#fff}
+input:focus{border-color:var(--forest)}
+form .btn{margin-top:4px;width:100%}
+.msg{min-height:1.4em;font-size:15px;color:var(--mute)}
+.msg.ok{color:var(--forest);font-weight:600;font-size:17px}
+.fine{font-size:13px;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;min-height:52px;display:flex;align-items:center}
+details p{color:var(--mute);padding:0 0 16px;max-width:64ch}
+.faq{max-width:760px;margin-top:26px;border-top:2px solid var(--ink)}
+footer{background:var(--deep);color:var(--cream);font-size:14px}
+footer .wrap{padding-top:36px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px}
+footer nav{position:static;display:flex;flex-wrap:wrap;gap:4px 20px}
+footer small{opacity:.65;max-width:60ch;display:block}
+@media(max-width:800px){.grid,.join .box{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="/">Laurent &amp; Co</a>
+  <a href="#unirme">Unirme</a>
+</div></nav>
+
+<header class="hero">
+  <img src="morgan-oficina.jpg" alt="Morgan Laurent en su oficina entre los árboles, cerca de Guatapé">
+  <div class="wrap">
+    <p class="kicker">Club Ordena tu Dinero</p>
+    <h1>Aprende a ahorrar cada mes, conmigo.</h1>
+    <p class="lead">Para personas que trabajan, ganan un sueldo normal y sienten que el dinero nunca alcanza. Te enseño, paso a paso, lo que yo hago: gastos bajos, ahorro fijo y el dinero trabajando en un CDT.</p>
+    <div class="price"><b>20.000 COP al mes</b><span>o 200.000 COP al año: 2 meses gratis + mi libro de regalo</span></div>
+    <a class="btn" href="#unirme">Quiero entrar al club</a>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2>Qué recibes</h2>
+  <p class="intro">Lo que hay hoy, sin exagerar. El club crece cada mes.</p>
+  <div class="grid">
+    <div class="item"><h3>Baja tus gastos sin sufrir</h3><p>Video: cómo vivo con gastos bajos aunque gane más, y cómo empezar tú esta semana.</p></div>
+    <div class="item"><h3>Los CDT explicados</h3><p>Video: qué es un CDT, cómo comparar tasas y por qué el dinero quieto pierde contra la inflación.</p></div>
+    <div class="item"><h3>Tu presupuesto, paso a paso</h3><p>Dos videos usando la calculadora: lo que ganas, lo que gastas y cuánto puedes ahorrar.</p></div>
+    <div class="item"><h3>Contenido nuevo cada mes</h3><p>Nuevas lecciones sobre ahorro y deudas. Puedes cancelar cuando quieras.</p></div>
+  </div>
+  <p class="not">El club es educativo. No te digo en qué invertir tu dinero ni reemplaza a un asesor financiero, un contador o un abogado.</p>
+</div></section>
+
+<section class="band join" id="unirme"><div class="wrap box">
+  <div>
+    <h2>Entra de primero</h2>
+    <p class="intro">El club abre en los próximos días. Déjame tus datos y te mando el enlace de pago apenas esté listo.</p>
+    <p class="found"><b>Plan anual:</b> 200.000 COP al año (2 meses gratis) y <b>te regalo mi libro</b> <i>Ordena tu dinero. Empieza a invertir.</i></p>
+  </div>
+  <form id="club">
+    <label>Tu nombre<input id="n" name="nombre" required autocomplete="name"></label>
+    <label>Tu correo<input id="e" name="email" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com"></label>
+    <label>Tu WhatsApp<input id="w" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+57 300 000 0000"></label>
+    <button class="btn" type="submit">Avísame cuando abra</button>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="fine">Solo te escribo sobre el club. No comparto tus datos.</p>
+  </form>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Preguntas</h2>
+  <div class="faq">
+    <details><summary>¿Cómo pago?</summary><p>Por Hotmart, la misma plataforma de mi libro. Aceptan tarjeta y otros medios de pago según tu país.</p></details>
+    <details><summary>¿Puedo cancelar?</summary><p>Sí, cuando quieras. La suscripción mensual se cobra cada mes hasta que la canceles.</p></details>
+    <details><summary>¿Es asesoría financiera?</summary><p>No. Es educación: te enseño cómo funcionan el ahorro, los gastos y los CDT. Las decisiones sobre tu dinero son tuyas.</p></details>
+    <details><summary>¿Necesito saber de finanzas?</summary><p>No. Está hecho para empezar desde cero, en español sencillo.</p></details>
+    <details><summary>¿Y si quiero aprender a invertir en propiedades?</summary><p>Eso viene en un programa aparte, más adelante. Primero, el dinero en orden.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="/" style="text-decoration:none">Laurent &amp; Co Real Estate</a><small>Contenido educativo. No es asesoría financiera, legal ni de inversión.</small></div>
+  <nav><a href="/">Inicio</a><a href="/propiedades">Propiedades</a><a href="/links">Enlaces</a></nav>
+</div></footer>
+
+<script>
+{
+const f=document.getElementById("club"),msg=document.getElementById("msg");
+f.onsubmit=async e=>{
+  e.preventDefault();
+  const btn=f.querySelector("button");btn.disabled=true;msg.textContent="Enviando…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/asesoria.morganlaurent@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({nombre:document.getElementById("n").value,email:document.getElementById("e").value,whatsapp:document.getElementById("w").value,_subject:"Lista de espera – Club Ordena tu Dinero",_template:"table",_captcha:"false"})});
+    if(!r.ok) throw 0;
+    f.innerHTML='<p class="msg ok">¡Listo! Te aviso apenas abra el club.</p>';
+  }catch(err){btn.disabled=false;msg.textContent="No se pudo enviar. Intenta de nuevo o escríbeme por Instagram.";}
+};
+}
+</script>
+</body>
+</html>
