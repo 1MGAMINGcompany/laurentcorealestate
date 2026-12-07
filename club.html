@@ -70,6 +70,14 @@ footer{background:var(--deep);color:var(--cream);font-size:14px}
 footer .wrap{padding-top:36px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px}
 footer nav{position:static;display:flex;flex-wrap:wrap;gap:4px 20px}
 footer small{opacity:.65;max-width:60ch;display:block}
+.plans{display:grid;gap:16px}
+.plan{background:var(--cream);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,28px);position:relative}
+.plan.best{outline:2px solid var(--gold)}
+.plan h3{margin:0 0 6px}
+.plan .price{font:700 28px Inter,sans-serif;margin:0 0 8px}
+.plan .price span{font-size:16px;font-weight:500;opacity:.7}
+.plan .btn{width:100%;margin-top:14px}
+.plan .tag{position:absolute;top:-12px;right:18px;margin:0;background:var(--gold);color:var(--deep);font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 @media(max-width:800px){.grid,.join .box{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -108,18 +116,25 @@ footer small{opacity:.65;max-width:60ch;display:block}
 
 <section class="band join" id="unirme"><div class="wrap box">
   <div>
-    <h2>Entra de primero</h2>
-    <p class="intro">El club abre en los próximos días. Déjame tus datos y te mando el enlace de pago apenas esté listo.</p>
-    <p class="found"><b>Plan anual:</b> 200.000 COP al año (2 meses gratis) y <b>te regalo mi libro</b> <i>Ordena tu dinero. Empieza a invertir.</i></p>
+    <h2>Entra hoy</h2>
+    <p class="intro">El club ya está abierto. Elige tu plan, paga seguro por Hotmart y entra de una vez al grupo.</p>
+    <p class="fine" style="color:inherit;opacity:.8">Puedes cancelar cuando quieras. Tienes 7 días de garantía: si no es para ti, Hotmart te devuelve tu dinero.</p>
   </div>
-  <form id="club">
-    <label>Tu nombre<input id="n" name="nombre" required autocomplete="name"></label>
-    <label>Tu correo<input id="e" name="email" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com"></label>
-    <label>Tu WhatsApp<input id="w" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+57 300 000 0000"></label>
-    <button class="btn" type="submit">Avísame cuando abra</button>
-    <p class="msg" id="msg" role="status"></p>
-    <p class="fine">Solo te escribo sobre el club. No comparto tus datos.</p>
-  </form>
+  <div class="plans">
+    <div class="plan">
+      <h3>Plan mensual</h3>
+      <p class="price">20.000 COP <span>/ mes</span></p>
+      <p>Todo el club. Cancela cuando quieras.</p>
+      <a class="btn" href="https://pay.hotmart.com/Q108781543I?off=9me8l10n" rel="noopener">Unirme por 20.000 al mes</a>
+    </div>
+    <div class="plan best">
+      <p class="tag">Mejor precio</p>
+      <h3>Plan anual</h3>
+      <p class="price">200.000 COP <span>/ año</span></p>
+      <p>2 meses gratis y <b>te regalo mi libro</b> <i>Ordena tu dinero. Empieza a invertir.</i></p>
+      <a class="btn" href="https://pay.hotmart.com/Q108781543I?off=sh7nz1ax" rel="noopener">Unirme por un año</a>
+    </div>
+  </div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -138,20 +153,5 @@ footer small{opacity:.65;max-width:60ch;display:block}
   <nav><a href="/">Inicio</a><a href="/propiedades">Propiedades</a><a href="/links">Enlaces</a></nav>
 </div></footer>
 
-<script>
-{
-const f=document.getElementById("club"),msg=document.getElementById("msg");
-f.onsubmit=async e=>{
-  e.preventDefault();
-  const btn=f.querySelector("button");btn.disabled=true;msg.textContent="Enviando…";
-  try{
-    const r=await fetch("https://formsubmit.co/ajax/asesoria.morganlaurent@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({nombre:document.getElementById("n").value,email:document.getElementById("e").value,whatsapp:document.getElementById("w").value,_subject:"Lista de espera – Club Ordena tu Dinero",_template:"table",_captcha:"false"})});
-    if(!r.ok) throw 0;
-    f.innerHTML='<p class="msg ok">¡Listo! Te aviso apenas abra el club.</p>';
-  }catch(err){btn.disabled=false;msg.textContent="No se pudo enviar. Intenta de nuevo o escríbeme por Instagram.";}
-};
-}
-</script>
 </body>
 </html>
