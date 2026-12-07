@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi Cuaderno de Ahorro · Club Ordena tu Dinero</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12261b">
+<link rel="manifest" href="/cuaderno.webmanifest">
+<link rel="apple-touch-icon" href="/cuaderno-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi Cuaderno">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#12261b;--deep:#0e1d15;--gold:#e2b85f;--cream:#f4efe6;--paper:#fffdf8;--ink:#14251b;--mute:#5e6a5f;--line:#ddd3c1;--ok:#2f7a4a;--warn:#a5521b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--forest);color:var(--cream);padding:calc(18px + env(safe-area-inset-top)) 18px 18px}
+header small{display:block;color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header h1{font-size:26px;margin-top:2px}
+main{max-width:560px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:20px;margin-bottom:10px}
+.day{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.day b{font-size:17px;text-transform:capitalize;text-align:center;flex:1}
+.day button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:20px;cursor:pointer}
+.day button:disabled{opacity:.35}
+label.f{display:block;font-weight:600;margin:0 0 12px}
+label.f span{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-top:6px}
+.money i{font-style:normal;padding:0 0 0 12px;color:var(--mute);font-weight:600}
+.money input{border:0;background:transparent;width:100%;padding:13px 12px;font-size:20px;font-weight:600;outline:none;min-width:0}
+.money:focus-within{border-color:var(--gold)}
+.link{background:none;border:0;color:var(--forest);font-weight:600;text-decoration:underline;padding:6px 0;cursor:pointer}
+.cats{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.cats.on{display:grid}
+.cats label{font-size:14px;font-weight:600}
+.cats .money input{font-size:16px;padding:10px}
+.res{background:var(--forest);color:var(--cream);border:0}
+.res .big{font:700 30px Inter,sans-serif;margin:2px 0 8px}
+.res .row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(244,239,230,.18);padding-top:10px;margin-top:10px}
+.res p{margin:0}
+.res .hint{color:var(--gold);font-weight:600}
+.res .money{background:rgba(255,255,255,.08);border-color:rgba(244,239,230,.25)}
+.res .money input,.res .money i{color:var(--cream)}
+.btn{display:block;width:100%;min-height:52px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold);color:var(--deep);font-weight:700;font-size:17px;cursor:pointer;margin-top:12px;padding:10px 16px}
+.btn.ghost{background:transparent;color:inherit}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.res .note{color:rgba(244,239,230,.8)}
+.warn{color:#ffd8b8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--mute);font-size:13px}
+.stat b{font-size:19px}
+.stat.wide{grid-column:1/-1}
+.pct{font:700 44px Inter,sans-serif;color:var(--forest);line-height:1}
+.bar{height:14px;border-radius:99px;background:#e9e1d2;overflow:hidden;margin:10px 0 6px}
+.bar>div{height:100%;background:var(--gold);border-radius:99px;width:0;transition:width .4s}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.d{color:var(--ok);font-weight:600}
+select,textarea,input.t{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin-top:6px;font-size:16px}
+textarea{min-height:96px;font-size:13px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{border:0;background:none;padding:10px 4px 12px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;min-height:60px}
+nav.tabs button svg{display:block;margin:0 auto 3px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+nav.tabs button.on{color:var(--forest)}
+nav.tabs button.on svg{stroke:var(--brown,#8a5a1c)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--deep);color:var(--cream);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.streak{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;border-radius:999px;padding:3px 12px;font-size:14px;margin-top:8px}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin:18px 0 6px}
+</style>
+</head>
+<body>
+<header>
+  <small>Club Ordena tu Dinero</small>
+  <h1>Mi Cuaderno de Ahorro</h1>
+</header>
+
+<main>
+<!-- HOY -->
+<section class="tab on" id="t-hoy">
+  <div class="day">
+    <button id="prev" aria-label="Día anterior">&lsaquo;</button>
+    <b id="dayLabel">Hoy</b>
+    <button id="next" aria-label="Día siguiente">&rsaquo;</button>
+  </div>
+
+  <div class="card">
+    <label class="f">¿Cuánto ganaste <span class="dw" style="display:inline;color:inherit;font-size:inherit;font-weight:inherit">hoy</span>?
+      <span>Lo que entró hoy: sueldo, carreras, ventas, propinas.</span>
+      <div class="money"><i>$</i><input id="earned" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    </label>
+    <label class="f">¿Cuánto gastaste <span class="dw" style="display:inline;color:inherit;font-size:inherit;font-weight:inherit">hoy</span>?
+      <span>Puedes poner solo el total.</span>
+      <div class="money"><i>$</i><input id="spent" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    </label>
+    <button class="link" id="catToggle" type="button">Detallar mis gastos (recomendado)</button>
+    <div class="cats" id="cats"></div>
+  </div>
+
+  <div class="card res" aria-live="polite">
+    <p>Te quedan <span class="dw">hoy</span></p>
+    <p class="big" id="left">$0</p>
+    <p class="hint" id="suggest">Separa al menos el 10% de lo que ganaste.</p>
+    <label class="f" style="margin-top:12px">¿Cuánto separas para ahorrar?
+      <div class="money"><i>$</i><input id="saved" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    </label>
+    <button class="btn" id="depBtn" type="button">Ya lo deposité</button>
+    <p class="note" id="depNote">Ve hoy a tu banco o a tu cuenta de ahorros y deposita lo que separaste. La plata que se queda en el bolsillo se gasta.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pagos del mes</h2>
+    <label class="f">¿Pagaste algo del mes <span class="dw" style="display:inline;color:inherit;font-size:inherit;font-weight:inherit">hoy</span>?
+      <span>Arriendo, servicios, cuota de una deuda. No cuenta como gasto del día, para que una semana no se vea peor de lo que fue.</span>
+      <div class="money"><i>$</i><input id="monthly" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    </label>
+  </div>
+</section>
+
+<!-- SEMANA -->
+<section class="tab" id="t-semana">
+  <div class="card">
+    <h2>Mis últimos 7 días</h2>
+    <p class="note" style="margin-top:0">Cuentan solo los días que anotaste. Sirve si trabajas toda la semana o solo los fines de semana.</p>
+    <div style="margin:14px 0 4px">
+      <small style="color:var(--mute)">Guardaste de lo que ganaste</small>
+      <div class="pct" id="wPct">0%</div>
+      <span class="streak" id="streak">0 días seguidos anotando</span>
+    </div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><small>Ganaste</small><b id="wEarned">$0</b></div>
+      <div class="stat"><small>Gastaste</small><b id="wSpent">$0</b></div>
+      <div class="stat"><small>Ahorraste</small><b id="wSaved">$0</b></div>
+      <div class="stat"><small>Días anotados</small><b id="wDays">0 de 7</b></div>
+      <div class="stat wide"><small>En lo que más gastaste</small><b id="wTop">-</b></div>
+      <div class="stat wide"><small>Pagos del mes esta semana</small><b id="wMonthly">$0</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Día</th><th>Ganado</th><th>Gastado</th><th>Ahorro</th></tr></thead>
+      <tbody id="wRows"></tbody>
+    </table>
+    <p class="note">En verde: ahorro que ya depositaste.</p>
+  </div>
+  <div class="card">
+    <h2>Viernes de ahorro</h2>
+    <p class="note" style="margin-top:0">Comparte tu semana en el grupo del club. Solo se comparten porcentajes, nunca cuánto ganas ni cuánto tienes.</p>
+    <p id="shareText" style="background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px;margin:12px 0 0;font-size:15px"></p>
+    <button class="btn" id="shareBtn" type="button">Compartir mi Viernes de ahorro</button>
+  </div>
+</section>
+
+<!-- META -->
+<section class="tab" id="t-meta">
+  <div class="card">
+    <h2>Mi meta de ahorro</h2>
+    <label class="f">¿Para qué ahorras?
+      <input class="t" id="goalName" maxlength="40" placeholder="Ej.: mi fondo de emergencia">
+    </label>
+    <label class="f">¿Cuánto quieres juntar?
+      <span>Tip: usa el fondo de emergencia que te da la calculadora.</span>
+      <div class="money"><i>$</i><input id="goalAmt" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    </label>
+    <div class="bar"><div id="goalBar"></div></div>
+    <p style="margin:0"><b id="goalPct">0%</b> <span id="goalTxt" class="note"></span></p>
+  </div>
+  <div class="card">
+    <h2>Mi porcentaje de ahorro</h2>
+    <label class="f">¿Qué parte de lo que ganas quieres separar?
+      <span>Lo mínimo que recomiendo es el 10%. Si puedes más, mejor.</span>
+      <select id="rate">
+        <option value="10">10% (mínimo recomendado)</option>
+        <option value="15">15%</option>
+        <option value="20">20%</option>
+        <option value="25">25%</option>
+        <option value="30">30%</option>
+        <option value="40">40%</option>
+        <option value="50">50%</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<!-- COPIA -->
+<section class="tab" id="t-copia">
+  <div class="card">
+    <h2>Tus datos son solo tuyos</h2>
+    <p class="note" style="margin-top:0">Todo lo que anotas se guarda solo en este celular. Nadie más lo ve: ni Morgan, ni el club. Por eso, si cambias de celular o borras el navegador, se pierde. Guarda una copia de vez en cuando.</p>
+    <button class="btn" id="backupWa" type="button">Enviarme una copia por WhatsApp</button>
+    <button class="btn ghost" id="backupCopy" type="button">Copiar mi copia</button>
+  </div>
+  <div class="card">
+    <h2>Recuperar mi copia</h2>
+    <label class="f">Pega aquí el código de tu copia
+      <textarea id="restoreTxt" placeholder="CUADERNO1:..."></textarea>
+    </label>
+    <button class="btn ghost" id="restoreBtn" type="button">Recuperar</button>
+  </div>
+  <div class="card">
+    <h2>Instálalo como app</h2>
+    <p class="note" style="margin-top:0"><b>Android:</b> en Chrome toca los tres puntos y luego "Agregar a la pantalla principal".<br><b>iPhone:</b> en Safari toca Compartir y luego "Agregar a inicio".</p>
+  </div>
+  <div class="card">
+    <h2>Empezar de cero</h2>
+    <button class="btn ghost" id="wipe" type="button">Borrar todo mi cuaderno</button>
+  </div>
+  <p class="foot">Laurent &amp; Co · Contenido educativo, no es asesoría financiera.</p>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Secciones">
+  <button class="on" data-t="hoy"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Hoy</button>
+  <button data-t="semana"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Mi semana</button>
+  <button data-t="meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Mi meta</button>
+  <button data-t="copia"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Copia</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const KEY="cuaderno-ahorro-v1";
+const CATS=[["transporte","Transporte"],["comida","Comida y mercado"],["restaurante","Restaurante"],["ropa","Ropa"],["servicios","Servicios y celular"],["diversion","Diversión"],["deudas","Deudas"],["otros","Otros"]];
+const $=id=>document.getElementById(id);
+const blank=()=>({days:{},goal:{name:"",amt:0},rate:10});
+let S=blank(), memOnly=false;
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(blank(),JSON.parse(raw));}catch(e){memOnly=true;}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){memOnly=true;}};
+
+const fmt=n=>"$"+Math.round(n||0).toLocaleString("es-CO");
+const num=v=>parseInt(String(v||"").replace(/\D/g,""),10)||0;
+const dots=n=>n?n.toLocaleString("es-CO"):"";
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d;};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+let cur=today();
+
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2400);}
+
+// money inputs keep dots while typing
+function moneyInput(el,onchange){el.addEventListener("input",()=>{const n=num(el.value);el.value=dots(n);onchange(n);});}
+
+// categories
+const catsBox=$("cats");
+CATS.forEach(([k,l])=>{catsBox.insertAdjacentHTML("beforeend",`<label>${l}<div class="money"><i>$</i><input data-c="${k}" inputmode="numeric" autocomplete="off" placeholder="0"></div></label>`);});
+$("catToggle").onclick=()=>{catsBox.classList.toggle("on");$("catToggle").textContent=catsBox.classList.contains("on")?"Ocultar detalle":"Detallar mis gastos (recomendado)";};
+
+const dayRec=k=>S.days[k]||(S.days[k]={earned:0,spent:0,cats:{},saved:0,savedTouched:false,dep:false,monthly:0});
+const clean=k=>{const r=S.days[k];if(r&&!r.earned&&!r.spent&&!r.saved&&!r.monthly&&!Object.values(r.cats||{}).some(Boolean))delete S.days[k];};
+const catSum=r=>Object.values(r.cats||{}).reduce((a,b)=>a+(b||0),0);
+const hasEntry=r=>r&&(r.earned||r.spent||r.saved||catSum(r)||r.monthly);
+const suggested=r=>Math.ceil((r.earned||0)*S.rate/100/100)*100;
+
+function renderDay(){
+  const k=iso(cur),r=S.days[k]||{earned:0,spent:0,cats:{},saved:0,dep:false,monthly:0};
+  const t=today(),diff=Math.round((t-cur)/864e5);
+  $("dayLabel").textContent=diff===0?"Hoy":diff===1?"Ayer":cur.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"short"});
+  $("next").disabled=diff<=0;
+  document.querySelectorAll(".dw").forEach(e=>e.textContent=diff===0?"hoy":diff===1?"ayer":"ese día");
+  $("earned").value=dots(r.earned);
+  const cs=catSum(r);
+  $("spent").value=dots(r.spent);
+  $("spent").readOnly=cs>0;
+  catsBox.querySelectorAll("input").forEach(i=>i.value=dots((r.cats||{})[i.dataset.c]||0));
+  if(cs>0&&!catsBox.classList.contains("on"))$("catToggle").click();
+  $("monthly").value=dots(r.monthly);
+  calc();
+}
+function calc(){
+  const k=iso(cur),r=S.days[k]||{earned:0,spent:0,saved:0,dep:false};
+  const left=(r.earned||0)-(r.spent||0);
+  $("left").textContent=fmt(left);
+  const sug=suggested(r);
+  const s=$("suggest");
+  if(!r.earned){s.textContent=`Anota lo que ganaste y te digo cuánto separar (mínimo el ${S.rate}%).`;s.classList.remove("warn");}
+  else if(left<sug){s.textContent=`Hoy gastaste casi todo. Intenta separar algo, aunque sea poco. Mañana lo volvemos a intentar.`;s.classList.add("warn");}
+  else{s.textContent=`Separa al menos ${fmt(sug)} (el ${S.rate}% de lo que ganaste).`;s.classList.remove("warn");}
+  const sv=$("saved");
+  if(document.activeElement!==sv){sv.value=dots(r.savedTouched?r.saved:(r.saved||0));sv.placeholder=sug?dots(sug):"0";}
+  const b=$("depBtn");
+  if(r.dep){b.textContent="Depositado. Ese dinero ya no se toca.";b.classList.add("done");}
+  else{b.textContent="Ya lo deposité";b.classList.remove("done");}
+}
+moneyInput($("earned"),n=>{const r=dayRec(iso(cur));r.earned=n;if(!r.savedTouched)r.saved=0;clean(iso(cur));save();calc();});
+moneyInput($("spent"),n=>{const r=dayRec(iso(cur));r.spent=n;clean(iso(cur));save();calc();});
+catsBox.querySelectorAll("input").forEach(i=>moneyInput(i,n=>{const r=dayRec(iso(cur));r.cats[i.dataset.c]=n;const cs=catSum(r);if(cs>0){r.spent=cs;$("spent").value=dots(cs);$("spent").readOnly=true;}else{$("spent").readOnly=false;}clean(iso(cur));save();calc();}));
+moneyInput($("saved"),n=>{const r=dayRec(iso(cur));r.saved=n;r.savedTouched=true;clean(iso(cur));save();});
+moneyInput($("monthly"),n=>{const r=dayRec(iso(cur));r.monthly=n;clean(iso(cur));save();});
+$("depBtn").onclick=()=>{
+  const r=dayRec(iso(cur));
+  if(!r.savedTouched||!r.saved){const s=suggested(r);if(!s&&!r.saved){toast("Primero anota cuánto ganaste o cuánto separas.");clean(iso(cur));return;}if(!r.savedTouched){r.saved=s;r.savedTouched=true;$("saved").value=dots(s);}}
+  r.dep=!r.dep;save();calc();
+  if(r.dep)toast("Bien hecho. Un paso más cerca de tu meta.");
+};
+$("prev").onclick=()=>{cur=addDays(cur,-1);renderDay();};
+$("next").onclick=()=>{if(cur<today()){cur=addDays(cur,1);renderDay();}};
+
+// week
+function week(){
+  const t=today();let E=0,G=0,A=0,M=0,n=0;const cats={};const rows=[];
+  for(let i=0;i<7;i++){
+    const d=addDays(t,-i),k=iso(d),r=S.days[k];
+    if(hasEntry(r)){
+      n++;E+=r.earned||0;G+=r.spent||0;A+=r.saved||0;M+=r.monthly||0;
+      Object.entries(r.cats||{}).forEach(([c,v])=>{if(v)cats[c]=(cats[c]||0)+v;});
+      rows.push(`<tr><td>${d.toLocaleDateString("es-CO",{weekday:"short",day:"numeric"})}</td><td>${fmt(r.earned)}</td><td>${fmt(r.spent)}</td><td class="${r.dep?"d":""}">${fmt(r.saved)}</td></tr>`);
+    }
+  }
+  let streak=0;for(let i=0;;i++){const r=S.days[iso(addDays(t,-i))];if(hasEntry(r))streak++;else if(i===0)continue;else break;if(i>3650)break;}
+  const pct=E?Math.round(A/E*100):0;
+  const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+  return{E,G,A,M,n,pct,streak,top:top?(CATS.find(c=>c[0]===top[0])||[,top[0]])[1]:null,rows};
+}
+function goalPct(){
+  const tot=Object.values(S.days).reduce((a,r)=>a+(r.saved||0),0);
+  return{tot,pct:S.goal.amt?Math.min(100,Math.round(tot/S.goal.amt*100)):0};
+}
+function shareMsg(w){
+  const g=goalPct();
+  let m=`Mi Viernes de ahorro: esta semana guardé el ${w.pct}% de lo que gané.`;
+  m+=` Anoté ${w.n} de 7 días.`;
+  if(S.goal.amt)m+=` Ya voy en el ${g.pct}% de mi meta${S.goal.name?" ("+S.goal.name+")":""}.`;
+  m+=` Club Ordena tu Dinero.`;
+  return m;
+}
+function renderWeek(){
+  const w=week();
+  $("wPct").textContent=w.pct+"%";
+  $("streak").textContent=w.streak===1?"1 día anotando":`${w.streak} días seguidos anotando`;
+  $("wEarned").textContent=fmt(w.E);$("wSpent").textContent=fmt(w.G);$("wSaved").textContent=fmt(w.A);
+  $("wDays").textContent=`${w.n} de 7`;$("wTop").textContent=w.top||"Detalla tus gastos para verlo";
+  $("wMonthly").textContent=fmt(w.M);
+  $("wRows").innerHTML=w.rows.join("")||`<tr><td colspan="4" style="text-align:center;color:var(--mute)">Aún no has anotado nada esta semana.</td></tr>`;
+  $("shareText").textContent=shareMsg(w);
+}
+$("shareBtn").onclick=async()=>{
+  const m=shareMsg(week());
+  if(navigator.share){try{await navigator.share({text:m});return;}catch(e){if(e.name==="AbortError")return;}}
+  try{await navigator.clipboard.writeText(m);toast("Copiado. Pégalo en el grupo del club.");}catch(e){toast("Mantén presionado el texto para copiarlo.");}
+};
+
+// goal
+function renderGoal(){
+  $("goalName").value=S.goal.name||"";$("goalAmt").value=dots(S.goal.amt);$("rate").value=String(S.rate);
+  const g=goalPct();
+  $("goalBar").style.width=g.pct+"%";$("goalPct").textContent=g.pct+"%";
+  $("goalTxt").textContent=S.goal.amt?(g.pct>=100?"Lo lograste. Ponte una meta nueva.":`Llevas ${fmt(g.tot)} de ${fmt(S.goal.amt)}.`):"Escribe tu meta para ver tu avance.";
+}
+$("goalName").oninput=e=>{S.goal.name=e.target.value.trim();save();};
+moneyInput($("goalAmt"),n=>{S.goal.amt=n;save();renderGoal();});
+$("rate").onchange=e=>{S.rate=+e.target.value;save();toast(`Listo: separarás el ${S.rate}%.`);};
+
+// backup
+const code=()=>"CUADERNO1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+$("backupWa").onclick=()=>{location.href="https://wa.me/?text="+encodeURIComponent("Copia de Mi Cuaderno de Ahorro (guárdala, no la compartas):\n"+code());};
+$("backupCopy").onclick=async()=>{try{await navigator.clipboard.writeText(code());toast("Copia copiada. Guárdala en tus notas o en tu correo.");}catch(e){$("restoreTxt").value=code();toast("Tu copia está en el cuadro de abajo. Cópiala.");}};
+$("restoreBtn").onclick=()=>{
+  const t=$("restoreTxt").value,m=t.match(/CUADERNO1:([A-Za-z0-9+/=]+)/);
+  if(!m){toast("Ese código no es válido.");return;}
+  try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!d||typeof d.days!=="object")throw 0;S=Object.assign(blank(),d);save();$("restoreTxt").value="";refresh();toast("Listo, recuperamos tu cuaderno.");}
+  catch(e){toast("No pudimos leer ese código.");}
+};
+let wipeArmed=false;
+$("wipe").onclick=()=>{
+  if(!wipeArmed){wipeArmed=true;$("wipe").textContent="Toca otra vez para borrar todo";setTimeout(()=>{wipeArmed=false;$("wipe").textContent="Borrar todo mi cuaderno";},4000);return;}
+  S=blank();save();wipeArmed=false;$("wipe").textContent="Borrar todo mi cuaderno";cur=today();refresh();toast("Cuaderno borrado.");
+};
+
+// tabs
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+b.dataset.t));
+  if(b.dataset.t==="semana")renderWeek();if(b.dataset.t==="meta")renderGoal();
+  window.scrollTo(0,0);
+});
+function refresh(){renderDay();renderWeek();renderGoal();}
+refresh();
+if(memOnly)toast("Tu navegador no deja guardar. Usa Chrome o Safari normal.");
+})();
+</script>
+</body>
+</html>
